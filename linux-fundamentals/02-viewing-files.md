@@ -11,7 +11,7 @@ Prints a file's entire contents straight to the terminal. Originally meant to co
     cat >> filename             # append text you type directly into the file (Ctrl+D to stop)
 
 **Example:**
-10:49:10|omkar@kaliuser ~/linux-practical $ cat backup
+ ~/linux-practical $ cat backup
 
 **Why it matters for pentesting:**
 The single most-used recon command on any shell you land: cat /etc/passwd to enumerate users, cat /etc/shadow if you have permissions (huge privesc signal if you can read it as non-root), cat ~/.bash_history to see what commands the legit user has been running.
@@ -31,7 +31,7 @@ Opens a file for scrollable, searchable reading, one screen at a time — withou
     less filename
 
 **Example:**
-10:52:26|omkar@kaliuser ~/linux-practical $ less output.txt 
+ ~/linux-practical $ less output.txt 
 
 **Why it matters for pentesting:**
 less /var/log/auth.log on a Linux target is a go-to for finding failed SSH login attempts, sudo usage history, or evidence of who's been logging in — all things that matter both offensively (finding valid usernames from failed attempts) and defensively (in a report, showing evidence of weak auth monitoring).
@@ -65,7 +65,7 @@ tail -n 20 filename      # last 20 lines
 tail -f filename         # -f = "follow" — keeps watching the file live as new lines get added
 
 **Example:**
-11:05:44|omkar@kaliuser ~/linux-practical $ tail -n +11 server.log  # Displays everything except the first 10 lines.
+ ~/linux-practical $ tail -n +11 server.log  # Displays everything except the first 10 lines.
 
 **Why it matters for pentesting:**
 tail -f /var/log/auth.log is what you'd run in a spare terminal while doing a Hydra brute-force against SSH — you watch failed/accepted login attempts appear live, confirming exactly when a password hit or the target started blocking you.
@@ -88,7 +88,7 @@ nano filename
 vim filename
 
 **Example:**
-11:05:44|omkar@kaliuser ~/linux-practical $ tail -n +11 server.log  # Displays everything except the first 10 lines.
+ ~/linux-practical $ tail -n +11 server.log  # Displays everything except the first 10 lines.
 
 **Why it matters for pentesting:**
 Editing exploit scripts directly on a target or your Kali box — changing an IP, port, or payload inside a downloaded exploit's source code before running it. nano exploit.py is often faster than transferring the file back and forth.
