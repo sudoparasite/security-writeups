@@ -1,0 +1,65 @@
+Flow control statement decides which python instruction to execute under which condition.
+
+**Boolean Values**
+Boolean data type only has two values: True and False lack the quotes you place around strings, and they alwasy starts with captial T or F, with the rest of the word in lowercase.
+
+**Comparison Operators**
+Comparison operators compare two values and evaluate down to a single Boolean value. 
+
+Operators           Meaning
+==                  Equal to
+!=                  Not equal to
+<                   Less than
+>                   Greater than
+<=                  Less than equal to
+>=                  Greater than equal to
+
+The difference between the == and = operators
+- The == operator asks whether two values are the same as each other.
+- The = operator puts the value on the right into the variable on the left.
+
+**Boolean Operators**
+The three Boolean operators (and, or and not) are used to compare Boolean values. Like comparison oeprators, they evaluate these expressions down to a Boolean value.
+
+- AND: The and operator evaluates an expression to true if all boolean values are true; otherwise it evaluates to false.
+
+The and Operator\u2019s Truth Table
+Expression          Evaluates to...
+True and True       True
+True and False      False
+False and True      False
+False and False     False
+
+- OR: On the other hand, the or operator evaluates an expression to True if either of the all Boolean values is True. If all are false, it evaluates to false
+
+The or Operator's Truth Table
+Expression          Evaluates to...
+True or True        True
+True or False       True
+False or True       True
+False or False      False
+
+- NOT: Unlike and and or, the not operator operartes on only one boolean value (or expression). The not operator simply evaluates to the opposite Boolean value.
+
+The not Operator's Truth Table
+Expression          Evaluates to....
+not True            False
+not False           True
+
+**Mixing Boolean and Comparison Operators**
+Since the comparison operators evaluate to Boolean values, you can use
+them in expressions with the Boolean operators.
+
+While expressions like 4 < 5 aren't Boolean values, they are expressions that evaluate down to Boolean values.
+
+**Elements of Flow Control**
+Flow control statements often stsart with a part called the condition, and all are followed by a block of code called the clause.
+**Conditions** The Boolean expressions you've seen so far could all be considered condions, which are the same thing as expressions; condition is just a more specific name in the context of flow control statements. Conditions always evaluate down to based on whether its condition is True or False and almost every flow control statement uses a condition.
+**Blocks of Code** Lines of Python code can be grouped togehter in blocks. You can tell when a block begins and ends from the indentation of the lines of code.
+
+
+**While Loop Statements**
+You can make a block of code execute over and over again with a while statement. The code in while clause wil lbe executed as long as the while statement's condition is True.
+
+Trapped in an infinite loop?
+If you ever run a program that has bug causing it to get stuck in an infinite loop, press ctrl + c. This will send a keyboardinterrupt error to your program and cause it to stop immediately. 
