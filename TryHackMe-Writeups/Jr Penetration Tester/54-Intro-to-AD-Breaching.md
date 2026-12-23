@@ -6,7 +6,11 @@ Explore AD breaching including username enumeration, password spraying, coercion
 
 ## What I Learned
 
-
+- OSINT and reconnaissance
+- Credential discovery
+- Password spraying
+- LDAP passback
+- File-based coercion
 
 ## Exercises
 
@@ -28,31 +32,50 @@ Explore AD breaching including username enumeration, password spraying, coercion
 
 ### Exercise 3 — [Credential Discovery]
 
-**Q1.** WWhat is the name of the ticket issued by the KDC that allows you to request service tickets?
-**Answer:** Ticket Granting Ticket
+**Q1.** What is the password for the svc.jenkins account found in the Git commit history?
+**Answer:** Jen5k1ns2025!
 
-**Q2.** What special account's password hash is used to encrypt all TGTs?
-**Answer:** krbtgt
+**Q2.** What default password was leaked in the Jenkins build logs?
+**Answer:** MegaCorp01!
 
-**Q3.** What environment variable is used to specify the location of a Kerberos credential cache file on Linux?
-**Answer:** KRB5CCNAME
+### Exercise 4 — [Username Enumeration and Password Spraying]
 
-**Q4.** What is the value of Flag 2 that you can recover from SHARE2 using Kerberos authentication?
-**Answer:** THM{0d3f818a-427a-425c-a451-55e43b83e876}
+**Q1.**  How many accounts were cracked using the brute force attack?
+**Answer:** 2
 
-### Exercise 4 — [Detection and Mitigations]
+**Q2.** Which is the first user account (alphabetically) that uses the default onboarding password?
+**Answer:** alice.moore
 
-**Q1.**  Which Event ID is logged when a Kerberos TGT is requested?
-**Answer:** 4768
+### Exercise 5 — [Coercion Attacks]
 
-**Q2.** In a Pass-the-Hash attack detected via Event ID 4624, what value appears in the Authentication Package field?
-**Answer:** NTLM
+**Q1.**  What is the Bind DN of the service account captured during the LDAP passback attack?
+**Answer:** CN=svc.ldap,OU=Service Accounts,DC=thm,DC=loc
+
+**Q2.** What is the plaintext password captured from the LDAP passback?
+**Answer:** PrintBlind2025!
+
+**Q3.** What is the cracked password for sarah.jones obtained through file-based coercion?
+**Answer:** Trustno1
+
+### Exercise 6 — [Mitigations]
+
+**Q1.**  What Group Policy setting can be configured to enforce NTLMv2 and refuse older LM and NTLM responses?
+**Answer:** Network Security: LAN Manager authentication level
+
+**Q2.** What port should be used instead of port 389 to ensure LDAP traffic is encrypted?
+**Answer:** 636
 
 ## Key Takeaways
 
-
+Gone from zero credentials to multiple valid domain accounts and you did it through several different avenues. That's the reality of AD breaching: it's rarely a single technique that gets you in. It's a combination of reconnaissance, opportunistic discovery, and creative coercion that opens the door.
 
 ## Notes
 
 What is AD Breaching?
 Before we start hunting for credentials, let's take a step back and understand what we actually mean by "breaching" Active Directory. In simple terms, AD breaching is the process of obtaining an initial set of valid AD credentials when starting from scratch. It is the very first phase of any AD attack chain. Without that first set of credentials, we can't enumerate the domain, move laterally, or escalate privileges.
+
+Using Commonly used passwords against every username we've confirmed is called password spraying.
+
+What is File-Based Coercion?
+
+File-based coercion takes a different approach to forcing authentication. Instead of reconfiguring a device, we place a specially crafted file on a writable network share. When a user browses that share using Windows Explorer, the operating system automatically attempts to render the file's icon. If the icon path points to a UNC path on our attacker machine (e.g., \\TUN0_IP\share\icon.ico), Windows will follow that path and send the browsing user's NTLMv2 hash to our listener, all without the user opening or clicking the file.
