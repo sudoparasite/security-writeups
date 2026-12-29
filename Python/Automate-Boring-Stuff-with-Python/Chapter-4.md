@@ -41,3 +41,14 @@ be used with a list and an integer value to replicate the list.
 The del statement will delete values at an index in a list. All of the values
 in the list after the deleted value will be moved up one index.
 
+**The in and not in Operators**
+You can determine whether a value is or isn\u2019t in a list with the in and not in
+operators. Like other operators, in and not in are used in expressions and
+connect two values: a value to look for in a list and the list where it may be
+found. These expressions will evaluate to a Boolean value.
+
+**Methods**
+A method is the same thing as a function, except it is \u201ccalled on\u201d a value.
+For example, if a list value were stored in spam, you would call the index()
+list method (which I\u2019ll explain next) on that list like so: spam.index('hello').
+The method part comes after the value, separated by a period.

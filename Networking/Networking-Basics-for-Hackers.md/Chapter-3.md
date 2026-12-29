@@ -25,3 +25,18 @@ GUI would be slow, inefficient, and not very stealthy.
 If we want to capture the output to a file where we can analyze it at a later time, we can use the –w option
 followed by the file name.
 kali > tcpdump –w myoutput.cap
+
+
+# Practical
+sudo tcpdump -i eth0 -c 10
+
+-i = Interface
+-c = count 
+
+Flag shown	        Meaning
+[S]	            SYN: "I want to connect"
+[S.]	        SYN-ACK: "OK"
+[.]	            ACK: "Confirmed"
+[P.]	        Data being sent
+[F.]	        Closing the connection
+[R]	            Reset (refused or aborted)
