@@ -40,3 +40,22 @@ Flag shown	        Meaning
 [P.]	        Data being sent
 [F.]	        Closing the connection
 [R]	            Reset (refused or aborted)
+
+# Wireshark
+
+3 layers in the interface:
+- Packet List Pane
+- Packet Detail Pane
+- Packet Byte Pane
+
+# Exercise
+
+1. Use tcpdump to filter out all traffic not coming or going to your IP address.
+sudo tcpdump -i any host 192.168.122.180
+2. Connect to hackers-arise.com. Now use Wireshark to filter out any traffic not
+coming from the hackers-arise.com web site
+ip.addr == 172.67.72.29
+3. Use Wirehark to filter for traffic that has the word “hacker” in it.
+tcp contains "hacker"
+4. Use netstat to find all the connections to your system
+netstat -ant
